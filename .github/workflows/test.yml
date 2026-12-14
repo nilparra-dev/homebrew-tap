@@ -1,0 +1,30 @@
+name: Test Tonka
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-26-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
+        with:
+          stable: true
+      - name: Install and test the formula from this commit
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew install nilparra-dev/tap/tonka
+          tonka --version
+          brew test nilparra-dev/tap/tonka
+          brew uninstall nilparra-dev/tap/tonka
