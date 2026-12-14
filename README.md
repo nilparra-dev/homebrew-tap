@@ -17,3 +17,9 @@ To update or uninstall:
 brew upgrade nilparra-dev/tap/tonka
 brew uninstall nilparra-dev/tap/tonka
 ```
+
+## Updating the formula
+
+After a Tonka release, run `python scripts/update-tonka.py v0.1.0-rc.1` with the new tag.
+The script reads the four archive digests from GitHub with `gh`. Review `git diff` and
+open a pull request. CI installs, tests and removes Tonka on all four targets.
